@@ -44,15 +44,36 @@ No key yet? `list_platforms` still answers, so you can see what is supported bef
 
 ## Tools
 
-From 0.4.0 the local package is a thin bridge to the [hosted server](#hosted-no-install), so it exposes the same 26 tools (it falls back to the five core tools below if postwire.io can't be reached). The core ones:
+From 0.4.0 the local package is a thin bridge to the [hosted server](#hosted-no-install), so it exposes the same 26 tools (it falls back to the five core tools if postwire.io can't be reached).
 
 | Tool | What it does |
 |---|---|
-| `generate_posts` | **Smart Distribute.** One prompt → a draft written for each platform: character limits, hashtag conventions, YouTube SEO title+tags, hook-first captions for TikTok, link-in-comment for LinkedIn. Returns drafts for you to review. |
-| `post_to_social` | Publishes. Takes one text for all, or `per_platform` drafts from `generate_posts`. |
-| `get_post_status` | Publish state for platforms that report one back (TikTok and YouTube process asynchronously). |
 | `list_platforms` | Every supported network and the fields it needs. Works without a key. |
-| `my_account` | Plan, posts used this month, which accounts are connected. |
+| `my_account` | Plan, usage, brands and which accounts are connected. |
+| `generate_posts` | One prompt → a draft written for each platform: character limits, hashtag conventions, YouTube SEO title+tags, hook-first captions for TikTok, link-in-comment for LinkedIn. Returns drafts for you to review. |
+| `post_to_social` | Publishes now. Takes one text for all, or `per_platform` drafts from `generate_posts`. |
+| `schedule_post` | Queues a post for a future time. |
+| `list_scheduled_posts` | Lists the queued posts. |
+| `cancel_scheduled_post` | Cancels a queued post. |
+| `get_post_status` | Publish state and the post's link, plus PostWire's read-back check that it is really public. |
+| `create_connect_link` | A one-hour link where the user connects a social account. |
+| `plan_week` | Plans and schedules a week of posts. |
+| `bulk_schedule` | Schedules many posts at once (CSV or rows). |
+| `create_recurring_post` | Sets up a recurring post. |
+| `list_brands` | Brands and their connected accounts. |
+| `create_brand` | Creates a brand (one per business or client). |
+| `create_client_link` | A private 30-day page where a client connects their own accounts and approves posts. |
+| `list_clients` | Every client brand with its accounts, links and waiting posts. |
+| `invite_teammate` | Prepares a teammate's invitation. |
+| `client_report` | A client brand's monthly report. |
+| `create_upload_link` | A page where the user uploads a photo or video from their phone or computer. |
+| `get_uploaded_file` | Returns the uploaded file's `media_url`. |
+| `make_video_from_text` | Turns a post's words into a short vertical video. |
+| `check_video_quality` | Checks how TikTok will treat a video before posting it. |
+| `get_post_performance` | What works: best posts, times and patterns, from the numbers each network reports. |
+| `replicate_top_post` | New drafts modelled on one of the account's top posts. |
+| `get_x_credits` | X credits used and left, and what a post would cost. |
+| `get_upgrade_link` | Plans and an upgrade link. |
 
 Failures are refused up front rather than half-published: a video network with no video, text over a platform's limit, or an account that was never connected all come back as a clear error *before* anything goes out. A four-network post never leaves you with two live and two silently missing.
 
@@ -61,7 +82,7 @@ Failures are refused up front rather than half-published: a video network with n
 **One OAuth click** — TikTok · Instagram · Facebook Pages · YouTube · LinkedIn (personal profiles)
 **Token or webhook** — Bluesky · Mastodon · Telegram · Discord · Slack · Nostr
 **Articles** — WordPress · Dev.to · Hashnode
-**X** — pay-per-use credits on the paid plans (X charges for every post): threads and a reply under the post for the link. [Details](https://postwire.io/docs/x/)
+**X** — a pay-per-use add-on of the paid plans, in X credits (X charges for every post); a link goes in a reply under the post. [Details](https://postwire.io/docs/x/)
 
 You connect your accounts to PostWire's already-approved apps (TikTok Direct Post audit, Meta App Review, Google verification of `youtube.upload`), so you never need your own developer app.
 
@@ -71,11 +92,10 @@ Per **brand**, never per network. Connect a business once and every one of its a
 
 | | Brands | Posts/month | |
 |---|---|---|---|
-| **Free** | 1 | 30 | no card |
-| **Starter** | 3 | 300 | $9/mo |
-| **Pro** | 10 | 2,000 | $29/mo |
-| **Agency** | 50 | 15,000 | $99/mo |
-| **Scale** | 200 | unlimited | $299/mo |
+| **Free** | 1 | 10 | no card, 2 networks per post |
+| **Starter** | 3 | 1,000 | $19/mo |
+| **Pro** | 10 | unlimited (fair use) | $29/mo |
+| **Agency** | 50 | unlimited (fair use) | $99/mo |
 
 A post counts once per network. Ten client businesses on five networks each is **$29 here**; Buffer bills per channel. Paid plans have a 14-day refund. Current prices: [postwire.io/pricing](https://postwire.io/pricing/?utm_source=github&utm_medium=readme&utm_campaign=pricing).
 
