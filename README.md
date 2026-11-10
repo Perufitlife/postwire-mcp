@@ -15,7 +15,7 @@ agent:  → YouTube  title + description + tags, 16:9
 
 ## Hosted (no install)
 
-PostWire also runs as a remote MCP server at `https://postwire.io/api/mcp` (Streamable HTTP, OAuth 2.1 sign-in or `Authorization: Bearer pw_live_…`), with 22 tools: everything below plus `plan_week`, `bulk_schedule`, `schedule_post`, `create_recurring_post`, `list_brands`, `create_brand`, `create_connect_link`, `create_upload_link`, `make_video_from_text`, `get_post_performance`, `replicate_top_post`, `check_video_quality` and more. The hosted server is the fastest way to get all of them.
+PostWire also runs as a remote MCP server at `https://postwire.io/api/mcp` (Streamable HTTP, OAuth 2.1 sign-in or `Authorization: Bearer pw_live_…`), with 26 tools: everything below plus `plan_week`, `bulk_schedule`, `schedule_post`, `create_recurring_post`, `list_brands`, `create_brand`, `create_connect_link`, `create_upload_link`, `make_video_from_text`, `get_post_performance`, `replicate_top_post`, `check_video_quality` and more. The hosted server is the fastest way to get all of them.
 
 - **Claude**: listed in Claude's connector directory — [add PostWire to Claude](https://claude.ai/directory/bc01e7da-eba7-4754-9e88-6cacae80f000), or paste the URL as a custom connector.
 - **Claude Code**: `claude mcp add --transport http postwire https://postwire.io/api/mcp`
@@ -44,7 +44,7 @@ No key yet? `list_platforms` still answers, so you can see what is supported bef
 
 ## Tools
 
-From 0.4.0 the local package is a thin bridge to the [hosted server](#hosted-no-install), so it exposes the same 22 tools (it falls back to the five core tools below if postwire.io can't be reached). The core ones:
+From 0.4.0 the local package is a thin bridge to the [hosted server](#hosted-no-install), so it exposes the same 26 tools (it falls back to the five core tools below if postwire.io can't be reached). The core ones:
 
 | Tool | What it does |
 |---|---|
