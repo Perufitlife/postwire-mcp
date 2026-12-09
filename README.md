@@ -19,6 +19,7 @@ PostWire also runs as a remote MCP server at `https://postwire.io/api/mcp` (Stre
 
 - **Claude**: listed in Claude's connector directory — [add PostWire to Claude](https://claude.ai/directory/bc01e7da-eba7-4754-9e88-6cacae80f000), or paste the URL as a custom connector.
 - **Claude Code**: `claude mcp add --transport http postwire https://postwire.io/api/mcp`
+- **Gemini CLI**: `gemini extensions install https://github.com/Perufitlife/postwire-mcp` (signs in with OAuth on first use; no key to paste).
 - Official MCP Registry: `io.github.Perufitlife/postwire-mcp`.
 
 ## Quick start (local, npm)
