@@ -1,0 +1,11 @@
+{
+  "name": "postwire",
+  "version": "1.0.0",
+  "description": "Post and schedule to TikTok, Instagram, YouTube, LinkedIn, Facebook Pages, Bluesky, Mastodon, Telegram, Discord and more from Gemini CLI. Checks that each connected account still works and reads every post back from the network to confirm it is public.",
+  "mcpServers": {
+    "postwire": {
+      "httpUrl": "https://postwire.io/api/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

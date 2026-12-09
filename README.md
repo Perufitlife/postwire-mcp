@@ -15,7 +15,7 @@ agent:  → YouTube  title + description + tags, 16:9
 
 ## Hosted (no install)
 
-PostWire also runs as a remote MCP server at `https://postwire.io/api/mcp` (Streamable HTTP, OAuth 2.1 sign-in or `Authorization: Bearer pw_live_…`), with 26 tools: everything below plus `plan_week`, `bulk_schedule`, `schedule_post`, `create_recurring_post`, `list_brands`, `create_brand`, `create_connect_link`, `create_upload_link`, `make_video_from_text`, `get_post_performance`, `replicate_top_post`, `check_video_quality` and more. The hosted server is the fastest way to get all of them.
+PostWire also runs as a remote MCP server at `https://postwire.io/api/mcp` (Streamable HTTP, OAuth 2.1 sign-in or `Authorization: Bearer pw_live_…`), with 27 tools: everything below plus `plan_week`, `bulk_schedule`, `schedule_post`, `create_recurring_post`, `list_brands`, `create_brand`, `check_connections`, `create_connect_link`, `create_upload_link`, `make_video_from_text`, `get_post_performance`, `replicate_top_post`, `check_video_quality` and more. The hosted server is the fastest way to get all of them.
 
 - **Claude**: listed in Claude's connector directory — [add PostWire to Claude](https://claude.ai/directory/bc01e7da-eba7-4754-9e88-6cacae80f000), or paste the URL as a custom connector.
 - **Claude Code**: `claude mcp add --transport http postwire https://postwire.io/api/mcp`
@@ -44,7 +44,7 @@ No key yet? `list_platforms` still answers, so you can see what is supported bef
 
 ## Tools
 
-From 0.4.0 the local package is a thin bridge to the [hosted server](#hosted-no-install), so it exposes the same 26 tools (it falls back to the five core tools if postwire.io can't be reached).
+From 0.4.0 the local package is a thin bridge to the [hosted server](#hosted-no-install), so it exposes the same 27 tools (it falls back to the five core tools if postwire.io can't be reached).
 
 | Tool | What it does |
 |---|---|
@@ -56,6 +56,7 @@ From 0.4.0 the local package is a thin bridge to the [hosted server](#hosted-no-
 | `list_scheduled_posts` | Lists the queued posts. |
 | `cancel_scheduled_post` | Cancels a queued post. |
 | `get_post_status` | Publish state and the post's link, plus PostWire's read-back check that it is really public. |
+| `check_connections` | Signs in to every connected account on its own network and says which ones are broken or about to expire, with the one thing to do about each. Read-only. |
 | `create_connect_link` | A one-hour link where the user connects a social account. |
 | `plan_week` | Plans and schedules a week of posts. |
 | `bulk_schedule` | Schedules many posts at once (CSV or rows). |
