@@ -15,7 +15,7 @@ agent:  → YouTube  title + description + tags, 16:9
 
 ## Hosted (no install)
 
-PostWire also runs as a remote MCP server at `https://postwire.io/api/mcp` (Streamable HTTP, OAuth 2.1 sign-in or `Authorization: Bearer pw_live_…`), with 27 tools: everything below plus `plan_week`, `bulk_schedule`, `schedule_post`, `create_recurring_post`, `list_brands`, `create_brand`, `check_connections`, `create_connect_link`, `create_upload_link`, `make_video_from_text`, `get_post_performance`, `replicate_top_post`, `check_video_quality` and more. The hosted server is the fastest way to get all of them.
+PostWire also runs as a remote MCP server at `https://postwire.io/api/mcp` (Streamable HTTP, OAuth 2.1 sign-in or `Authorization: Bearer pw_live_…`), with 28 tools: everything below plus `plan_week`, `bulk_schedule`, `schedule_post`, `create_recurring_post`, `list_brands`, `create_brand`, `check_connections`, `create_connect_link`, `create_upload_link`, `make_video_from_text`, `get_post_performance`, `forecast_post`, `replicate_top_post`, `check_video_quality` and more. The hosted server is the fastest way to get all of them.
 
 - **Claude**: listed in Claude's connector directory — [add PostWire to Claude](https://claude.ai/directory/bc01e7da-eba7-4754-9e88-6cacae80f000), or paste the URL as a custom connector.
 - **Claude Code**: `claude mcp add --transport http postwire https://postwire.io/api/mcp`
@@ -45,7 +45,7 @@ No key yet? `list_platforms` still answers, so you can see what is supported bef
 
 ## Tools
 
-From 0.4.0 the local package is a thin bridge to the [hosted server](#hosted-no-install), so it exposes the same 27 tools (it falls back to the five core tools if postwire.io can't be reached).
+From 0.4.0 the local package is a thin bridge to the [hosted server](#hosted-no-install), so it exposes the same 28 tools (it falls back to the five core tools if postwire.io can't be reached).
 
 | Tool | What it does |
 |---|---|
@@ -73,6 +73,7 @@ From 0.4.0 the local package is a thin bridge to the [hosted server](#hosted-no-
 | `make_video_from_text` | Turns a post's words into a short vertical video. |
 | `check_video_quality` | Checks how TikTok will treat a video before posting it. |
 | `get_post_performance` | What works: best posts, times and patterns, from the numbers each network reports. |
+| `forecast_post` | Before posting: whether a planned post is likely above, around or below the account's usual on that network, from its own measured posts, with the change that did better and the sample size behind it. Never a promise. |
 | `replicate_top_post` | New drafts modelled on one of the account's top posts. |
 | `get_x_credits` | X credits used and left, and what a post would cost. |
 | `get_upgrade_link` | Plans and an upgrade link. |
