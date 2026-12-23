@@ -1,5 +1,7 @@
 # postwire-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-perufitlife-postwire-mcp-991c18e0/badge.svg)](https://www.tensorblock.co/mcp/servers/github-perufitlife-postwire-mcp-991c18e0)
+
 **Your agent writes the post, picks the right shape for each network, and publishes it.**
 
 An [MCP](https://modelcontextprotocol.io) server for [PostWire](https://postwire.io/?utm_source=github&utm_medium=readme&utm_campaign=postwire_mcp). Give Claude, Cursor, or any agent one idea and it publishes a *native* post to TikTok, Instagram, Facebook Pages, YouTube, LinkedIn, Bluesky, Mastodon, Telegram, Discord, Slack, Nostr and X, plus long-form articles on WordPress, Dev.to and Hashnode — not the same text pasted fourteen times.
